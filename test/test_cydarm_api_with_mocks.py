@@ -41,7 +41,11 @@ class TestGenerateBearerToken:
         return True
 
     def test_with_no_basic_auth(self, requests_mock):
-        requests_mock.post(f"{BASE_URL}/auth/password", additional_matcher=self.custom_matcher, headers={"Access-Token": BEARER_TOKEN})
+        requests_mock.post(
+            f"{BASE_URL}/auth/password",
+            additional_matcher=self.custom_matcher,
+            headers={"Access-Token": BEARER_TOKEN},
+        )
 
         api = CydarmAPI(base_url=BASE_URL, username=USERNAME, password=PASSWORD)
         token = api.generate_bearer_token()
@@ -57,7 +61,12 @@ class TestGenerateBearerToken:
             headers={"Access-Token": BEARER_TOKEN},
         )
 
-        api = CydarmAPI(base_url=BASE_URL, username=USERNAME, password=PASSWORD, basic_auth_creds=("basic", "basic"))
+        api = CydarmAPI(
+            base_url=BASE_URL,
+            username=USERNAME,
+            password=PASSWORD,
+            basic_auth_creds=("basic", "basic"),
+        )
         token = api.generate_bearer_token()
         assert token == BEARER_TOKEN
 
@@ -66,7 +75,11 @@ class TestGetCase:
     def test_get_case_with_basic_auth_disabled(self, mocker, requests_mock):
         mocker.patch("cydarm_api.CydarmAPI.generate_bearer_token", return_value=BEARER_TOKEN)
         response_object = {"uuid": CASE_UUID}
-        requests_mock.get(f"{BASE_URL}/case/{CASE_UUID}", request_headers={"x-cydarm-authz": BEARER_TOKEN}, json=response_object)
+        requests_mock.get(
+            f"{BASE_URL}/case/{CASE_UUID}",
+            request_headers={"x-cydarm-authz": BEARER_TOKEN},
+            json=response_object,
+        )
         api = CydarmAPI(base_url=BASE_URL, username=USERNAME, password=PASSWORD)
         assert response_object == api.get_case(case_uuid=CASE_UUID)
 
@@ -79,7 +92,12 @@ class TestGetCase:
             request_headers={"Authorization": expected_auth_header, "x-cydarm-authz": BEARER_TOKEN},
             json=response_object,
         )
-        api = CydarmAPI(base_url=BASE_URL, username=USERNAME, password=PASSWORD, basic_auth_creds=("basic", "basic"))
+        api = CydarmAPI(
+            base_url=BASE_URL,
+            username=USERNAME,
+            password=PASSWORD,
+            basic_auth_creds=("basic", "basic"),
+        )
         assert response_object == api.get_case(case_uuid=CASE_UUID)
 
     def test_uppercase_uuid_is_normalized(self, mocker, requests_mock):

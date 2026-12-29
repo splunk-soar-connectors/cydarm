@@ -73,8 +73,14 @@ ACTIONS = [
         read_only=False,
         parameters=generate_input_params_dict(
             [
-                InputParam(name="action_instance_uuid", description="UUID of action instance.", required=True),
-                InputParam(name="data", description="Comment to add to action instance.", required=True),
+                InputParam(
+                    name="action_instance_uuid",
+                    description="UUID of action instance.",
+                    required=True,
+                ),
+                InputParam(
+                    name="data", description="Comment to add to action instance.", required=True
+                ),
             ]
         ),
         output=OUTPUT_STATUS_MESSAGE_SUMMARY + OUTPUT_ACTION_INSTANCE_DATA_MODEL,
@@ -107,7 +113,12 @@ ACTIONS = [
             "Please use actions 'add case tag' and 'delete case tag' instead."
         ),
         read_only=False,
-        parameters=generate_input_params_dict([InputParam(name="case_uuid", description="Case UUID", required=True), *INPUT_PARAMS_UPDATE_CASE]),
+        parameters=generate_input_params_dict(
+            [
+                InputParam(name="case_uuid", description="Case UUID", required=True),
+                *INPUT_PARAMS_UPDATE_CASE,
+            ]
+        ),
         output=OUTPUT_STATUS_MESSAGE_SUMMARY,
     ),
     generate_action(
@@ -138,7 +149,11 @@ ACTIONS = [
         parameters=generate_input_params_dict(
             [
                 InputParam(name="case_uuid", description="Case UUID", required=True),
-                InputParam(name="case_playbook_uuid", description="Case Playbook instance UUID", required=True),
+                InputParam(
+                    name="case_playbook_uuid",
+                    description="Case Playbook instance UUID",
+                    required=True,
+                ),
             ]
         ),
         output=OUTPUT_STATUS_MESSAGE_SUMMARY + OUTPUT_CASE_PLAYBOOK_MODEL,
@@ -219,7 +234,9 @@ ACTIONS = [
         parameters=generate_input_params_dict(
             [
                 InputParam(name="case_uuid", description="Case UUID", required=True),
-                InputParam(name="user_uuid", description="UUID of user to add as watcher", required=True),
+                InputParam(
+                    name="user_uuid", description="UUID of user to add as watcher", required=True
+                ),
             ]
         ),
         output=OUTPUT_STATUS_MESSAGE_SUMMARY + OUTPUT_UUID_AND_ACL_MODEL,
@@ -232,7 +249,11 @@ ACTIONS = [
         parameters=generate_input_params_dict(
             [
                 InputParam(name="case_uuid", description="Case UUID", required=True),
-                InputParam(name="member_case_uuid", description="UUID of case to add as a member of the case group", required=True),
+                InputParam(
+                    name="member_case_uuid",
+                    description="UUID of case to add as a member of the case group",
+                    required=True,
+                ),
             ]
         ),
         output=OUTPUT_STATUS_MESSAGE_SUMMARY + OUTPUT_UUID_AND_ACL_MODEL,

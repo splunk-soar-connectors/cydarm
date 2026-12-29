@@ -59,7 +59,9 @@ def test_update_case(cydarm_api_instance):
 def test_update_case_history(cydarm_api_instance):
     case_uuid = "a2c49cea-b230-421c-bb8d-a459e0610ea3"
     now = datetime.now().astimezone().isoformat()
-    resp = cydarm_api_instance.update_case_history(case_uuid=case_uuid, modified=now, status="Event")
+    resp = cydarm_api_instance.update_case_history(
+        case_uuid=case_uuid, modified=now, status="Event"
+    )
     # HTTP status: no content
     assert resp.status_code == 204
 
@@ -101,7 +103,9 @@ def test_get_playbook(cydarm_api_instance):
 
 
 def test_get_playbooks(cydarm_api_instance):
-    playbooks = cydarm_api_instance.get_case_playbooks(case_uuid="a2c49cea-b230-421c-bb8d-a459e0610ea3")
+    playbooks = cydarm_api_instance.get_case_playbooks(
+        case_uuid="a2c49cea-b230-421c-bb8d-a459e0610ea3"
+    )
     assert len(playbooks) >= 2
     playbook_names = {x["playbookName"] for x in playbooks}
     assert "Lessons Learnt" in playbook_names
@@ -109,24 +113,34 @@ def test_get_playbooks(cydarm_api_instance):
 
 def test_create_playbook(cydarm_api_instance):
     playbook_name = f"Test playbook {randint(100, 1000)}"
-    playbook = cydarm_api_instance.create_playbook(name=playbook_name, description="Test playbook", acl_uuid=ACL_UUID)
+    playbook = cydarm_api_instance.create_playbook(
+        name=playbook_name, description="Test playbook", acl_uuid=ACL_UUID
+    )
     assert "uuid" in playbook
     assert "acl" in playbook
 
 
 def test_create_action(cydarm_api_instance):
     action_name = f"Test action {randint(100, 1000)}"
-    action = cydarm_api_instance.create_playbook_action(name=action_name, description="action", acl_uuid=ACL_UUID)
+    action = cydarm_api_instance.create_playbook_action(
+        name=action_name, description="action", acl_uuid=ACL_UUID
+    )
     assert "uuid" in action
     assert "acl" in action
 
 
 def test_add_action_to_playbook(cydarm_api_instance):
     playbook_name = f"Test playbook {randint(100, 1000)}"
-    playbook = cydarm_api_instance.create_playbook(name=playbook_name, description="Test playbook", acl_uuid=ACL_UUID)
+    playbook = cydarm_api_instance.create_playbook(
+        name=playbook_name, description="Test playbook", acl_uuid=ACL_UUID
+    )
     action_name = f"Test action {randint(100, 1000)}"
-    action = cydarm_api_instance.create_playbook_action(name=action_name, description="action", acl_uuid=ACL_UUID)
-    resp = cydarm_api_instance.add_action_to_playbook(playbook_uuid=playbook["uuid"], action_uuid=action["uuid"])
+    action = cydarm_api_instance.create_playbook_action(
+        name=action_name, description="action", acl_uuid=ACL_UUID
+    )
+    resp = cydarm_api_instance.add_action_to_playbook(
+        playbook_uuid=playbook["uuid"], action_uuid=action["uuid"]
+    )
     assert resp.status_code == 201
 
 
@@ -141,14 +155,18 @@ def test_get_playbook_action(cydarm_api_instance):
 def test_create_case_playbook(cydarm_api_instance):
     playbook_uuid = "be8b8c4d-4a96-4837-b740-5d12030dc4d3"
     case_uuid = "00e99897-f141-4819-a371-e3cd03290cd9"
-    resp = cydarm_api_instance.create_case_playbook(playbook_uuid=playbook_uuid, case_uuid=case_uuid)
+    resp = cydarm_api_instance.create_case_playbook(
+        playbook_uuid=playbook_uuid, case_uuid=case_uuid
+    )
     assert "uuid" in resp
 
 
 def test_get_case_playbook(cydarm_api_instance):
     case_uuid = "85e344cd-93e9-4b5d-a2ee-e96dd00b8eef"
     case_playbook_uuid = "9d290e96-bf92-4f63-905f-1dae53e69f5d"
-    playbook = cydarm_api_instance.get_case_playbook(case_uuid=case_uuid, case_playbook_uuid=case_playbook_uuid)
+    playbook = cydarm_api_instance.get_case_playbook(
+        case_uuid=case_uuid, case_playbook_uuid=case_playbook_uuid
+    )
     assert playbook["caseUuid"] == case_uuid
     assert playbook["casePlaybookUuid"] == case_playbook_uuid
     assert playbook["playbookName"] == "Phishing email"
@@ -156,7 +174,9 @@ def test_get_case_playbook(cydarm_api_instance):
 
 def test_add_comment_to_action_instance(cydarm_api_instance):
     action_instance_uuid = "15c450e7-5519-4e65-9de7-4f96d8ad2953"
-    cydarm_api_instance.create_action_instance_data(action_instance_uuid=action_instance_uuid, comment="hello from python")
+    cydarm_api_instance.create_action_instance_data(
+        action_instance_uuid=action_instance_uuid, comment="hello from python"
+    )
 
 
 def test_create_case(cydarm_api_instance):
@@ -176,7 +196,9 @@ def test_get_acl(cydarm_api_instance):
 
 
 def test_add_and_remove_case_tag(cydarm_api_instance):
-    created_case = cydarm_api_instance.create_case(description="Created in Python", org="SplunkAppDev")
+    created_case = cydarm_api_instance.create_case(
+        description="Created in Python", org="SplunkAppDev"
+    )
     case_uuid = created_case["uuid"]
 
     # assumes that "testing" is an existing tag
@@ -191,7 +213,9 @@ def test_add_and_remove_case_tag(cydarm_api_instance):
 
 
 def test_add_comment_to_case(cydarm_api_instance):
-    created_case = cydarm_api_instance.create_case(description="Created in Python", org="SplunkAppDev")
+    created_case = cydarm_api_instance.create_case(
+        description="Created in Python", org="SplunkAppDev"
+    )
     case_uuid = created_case["uuid"]
     cydarm_api_instance.create_case_data_comment(case_uuid=case_uuid, comment="hello from python")
     print(case_uuid)

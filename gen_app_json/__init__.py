@@ -32,7 +32,9 @@ def as_list_of_dicts(output_fields: list[OutputField]) -> list[dict]:
     return [dataclasses.asdict(x) for x in output_fields]
 
 
-OUTPUT_RANK_MODEL = as_list_of_dicts([OutputField(data_path="action_result.data.*.rank", data_type="numeric")])
+OUTPUT_RANK_MODEL = as_list_of_dicts(
+    [OutputField(data_path="action_result.data.*.rank", data_type="numeric")]
+)
 
 OUTPUT_UUID_AND_ACL_MODEL = as_list_of_dicts(
     [
@@ -106,8 +108,16 @@ INPUT_PARAMS_ADD_ACTION_TO_PLAYBOOK = [
 
 INPUT_PARAMS_UPDATE_CASE_HISTORY = [
     InputParam(name="case_uuid", description="Case UUID", required=True),
-    InputParam(name="modified", description="The time at which the case was modified. Expected format: ISO-8601.", required=True),
-    InputParam(name="status", description="Case's status. Currently only supports value of 'Event'.", required=True),
+    InputParam(
+        name="modified",
+        description="The time at which the case was modified. Expected format: ISO-8601.",
+        required=True,
+    ),
+    InputParam(
+        name="status",
+        description="Case's status. Currently only supports value of 'Event'.",
+        required=True,
+    ),
 ]
 
 

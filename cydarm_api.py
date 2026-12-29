@@ -64,7 +64,10 @@ class CydarmAPI:
             "post",
             "/auth/password",
             return_json=False,
-            json={"username": self.to_base64(self.username), "password": self.to_base64(self.password)},
+            json={
+                "username": self.to_base64(self.username),
+                "password": self.to_base64(self.password),
+            },
         )
         return resp.headers["Access-Token"]
 
@@ -78,7 +81,9 @@ class CydarmAPI:
             session.headers.update({"x-cydarm-authz": self.generate_bearer_token()})
         return session
 
-    def rest_call_with_session(self, session, method: str, url_path: str, return_json: bool = True, **kwargs):
+    def rest_call_with_session(
+        self, session, method: str, url_path: str, return_json: bool = True, **kwargs
+    ):
         func = getattr(session, method)
         url = f"{self.base_url}{url_path}"
 
@@ -94,7 +99,9 @@ class CydarmAPI:
 
     def rest_call(self, method: str, url_path: str, return_json: bool = True, **kwargs):
         session = self.create_session()
-        return self.rest_call_with_session(session, method, url_path, return_json=return_json, **kwargs)
+        return self.rest_call_with_session(
+            session, method, url_path, return_json=return_json, **kwargs
+        )
 
     def rest_get(self, url, **kwargs):
         return self.rest_call(method="get", url_path=url, **kwargs)
@@ -114,14 +121,29 @@ class CydarmAPI:
     def get_playbook(self, playbook_uuid):
         return self.rest_get(f"/playbook/{self.encode_path_segment(playbook_uuid)}")
 
-    def create_playbook(self, name: Optional[str] = None, description: Optional[str] = None, acl_uuid: Optional[str] = None):
-        return self.rest_post("/playbook", json={"atc": {"name": name, "description": description, "acl": acl_uuid}})
+    def create_playbook(
+        self,
+        name: Optional[str] = None,
+        description: Optional[str] = None,
+        acl_uuid: Optional[str] = None,
+    ):
+        return self.rest_post(
+            "/playbook", json={"atc": {"name": name, "description": description, "acl": acl_uuid}}
+        )
 
     def get_playbook_action(self, action_uuid):
         return self.rest_get(f"/playbook-action/{self.encode_path_segment(action_uuid)}")
 
-    def create_playbook_action(self, name: Optional[str] = None, description: Optional[str] = None, acl_uuid: Optional[str] = None):
-        return self.rest_post("/playbook-action", json={"atc": {"name": name, "description": description, "acl": acl_uuid}})
+    def create_playbook_action(
+        self,
+        name: Optional[str] = None,
+        description: Optional[str] = None,
+        acl_uuid: Optional[str] = None,
+    ):
+        return self.rest_post(
+            "/playbook-action",
+            json={"atc": {"name": name, "description": description, "acl": acl_uuid}},
+        )
 
     def add_action_to_playbook(self, playbook_uuid: str, action_uuid: str):
         return self.rest_post(
@@ -131,19 +153,27 @@ class CydarmAPI:
         )
 
     def get_case_playbook(self, case_uuid, case_playbook_uuid):
-        return self.rest_get(f"/case/{self.encode_path_segment(case_uuid)}/playbook/{self.encode_path_segment(case_playbook_uuid)}")
+        return self.rest_get(
+            f"/case/{self.encode_path_segment(case_uuid)}/playbook/{self.encode_path_segment(case_playbook_uuid)}"
+        )
 
     def get_case_playbooks(self, case_uuid):
         return self.rest_get(f"/case/{self.encode_path_segment(case_uuid)}/playbook")
 
     def create_case_playbook(self, case_uuid, playbook_uuid):
-        return self.rest_post(f"/case/{self.encode_path_segment(case_uuid)}/playbook/{self.encode_path_segment(playbook_uuid)}")
+        return self.rest_post(
+            f"/case/{self.encode_path_segment(case_uuid)}/playbook/{self.encode_path_segment(playbook_uuid)}"
+        )
 
     def add_watcher_to_case(self, case_uuid: str, user_uuid: str):
-        return self.rest_post(f"/case/{self.encode_path_segment(case_uuid)}/watch", json={"user_uuid": user_uuid})
+        return self.rest_post(
+            f"/case/{self.encode_path_segment(case_uuid)}/watch", json={"user_uuid": user_uuid}
+        )
 
     def add_member_to_case(self, case_uuid: str, member_case_uuid: str):
-        return self.rest_post(f"/case/{self.encode_path_segment(case_uuid)}/member/{self.encode_path_segment(member_case_uuid)}")
+        return self.rest_post(
+            f"/case/{self.encode_path_segment(case_uuid)}/member/{self.encode_path_segment(member_case_uuid)}"
+        )
 
     def update_case(self, case_uuid: str, **kwargs):
         self.rest_put(f"/case/{self.encode_path_segment(case_uuid)}", json=kwargs)
@@ -158,7 +188,14 @@ class CydarmAPI:
         )
 
     def create_case(
-        self, description: str, org: str, deletable: bool = True, editable: bool = True, manageable: bool = True, readable: bool = True, **kwargs
+        self,
+        description: str,
+        org: str,
+        deletable: bool = True,
+        editable: bool = True,
+        manageable: bool = True,
+        readable: bool = True,
+        **kwargs,
     ):
         body = {
             "deletable": deletable,
@@ -174,13 +211,21 @@ class CydarmAPI:
     def create_action_instance_data(self, action_instance_uuid: str, comment: str):
         return self.rest_post(
             f"/action-instance/{self.encode_path_segment(action_instance_uuid)}/data",
-            json={"data": self.to_base64(comment), "mimeType": "text/plain", "significance": "Comment"},
+            json={
+                "data": self.to_base64(comment),
+                "mimeType": "text/plain",
+                "significance": "Comment",
+            },
         )
 
     def create_case_data_comment(self, case_uuid: str, comment: str):
         return self.rest_post(
             f"/case/{self.encode_path_segment(case_uuid)}/data",
-            json={"data": self.to_base64(comment), "mimeType": "text/plain", "significance": "Comment"},
+            json={
+                "data": self.to_base64(comment),
+                "mimeType": "text/plain",
+                "significance": "Comment",
+            },
         )
 
     def get_case_data_list(self, case_uuid: str):
@@ -203,7 +248,10 @@ class CydarmAPI:
         page_number = 0
         while True:
             resp = self.get_cases_filtered_paginated(
-                page_num=page_number, page_size=page_size, filter_text=filter_text, tags_included=tags_included
+                page_num=page_number,
+                page_size=page_size,
+                filter_text=filter_text,
+                tags_included=tags_included,
             )
             all_data.extend(resp["data"])
             if "next" in resp["links"]:
@@ -212,7 +260,13 @@ class CydarmAPI:
                 break
         return all_data
 
-    def get_cases_filtered_paginated(self, page_size=1000, page_num=0, filter_text: Optional[str] = None, tags_included: Optional[str] = None):
+    def get_cases_filtered_paginated(
+        self,
+        page_size=1000,
+        page_num=0,
+        filter_text: Optional[str] = None,
+        tags_included: Optional[str] = None,
+    ):
         params = {
             "page[number]": page_num,
             "page[size]": page_size,
@@ -230,7 +284,11 @@ class CydarmAPI:
         return self.rest_get(f"/acl/{self.encode_path_segment(acl_uuid)}")
 
     def add_case_tag(self, case_uuid: str, tag_value: str):
-        return self.rest_post(f"/case/{self.encode_path_segment(case_uuid)}/tag", json={"tagValue": tag_value})
+        return self.rest_post(
+            f"/case/{self.encode_path_segment(case_uuid)}/tag", json={"tagValue": tag_value}
+        )
 
     def delete_case_tag(self, case_uuid: str, tag_value: str):
-        return self.rest_delete(f"/case/{self.encode_path_segment(case_uuid)}/tag", json={"tagValue": tag_value})
+        return self.rest_delete(
+            f"/case/{self.encode_path_segment(case_uuid)}/tag", json={"tagValue": tag_value}
+        )
