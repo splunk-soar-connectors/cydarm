@@ -23,7 +23,6 @@ import pytest
 
 from cydarm_api import CydarmAPI
 
-
 ACL_UUID = "e26a30a0-2b4e-4d39-a1d3-5fd0792e6f84"
 
 

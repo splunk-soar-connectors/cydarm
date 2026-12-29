@@ -16,7 +16,6 @@
 
 from gen_app_json.cydarm_input_param import InputParam
 
-
 INPUT_PARAMS_CREATE_CASE = [
     InputParam(name="acl", description="The ACL of the data object", required=False),
     InputParam(name="assignee", description="The name of the current assignee", required=False),

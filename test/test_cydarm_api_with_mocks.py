@@ -20,7 +20,6 @@ import pytest
 
 from cydarm_api import CydarmAPI
 
-
 BASE_URL = "mock://cydarm.com/api"
 USERNAME = "user"
 PASSWORD = "pass"  # pragma: allowlist secret
