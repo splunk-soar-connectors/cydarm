@@ -1,4 +1,4 @@
-# File: generate_cydarm_json.py
+# This source file is generate_cydarm_json.py.
 #
 # Copyright (c) Splunk, 2023-2026
 #
@@ -51,19 +51,8 @@ ACTIONS = [
         ),
         output=OUTPUT_STATUS_MESSAGE_SUMMARY + OUTPUT_UUID_AND_ACL_MODEL + OUTPUT_RANK_MODEL,
     ),
-    # generate_action(identifier="get_cases_filtered",
-    #                 description="Query Cydarm cases with fine-grain filters",
-    #                 verbose="Warning: Not fully implemented.",
-    #                 read_only=True,
-    #                 parameters=generate_input_params_dict([
-    #                     # TODO: add other params
-    #                     # InputParam(name="filter_text",
-    #                     #            description="""(NOTE: this API field is not yet implemented).
-    #                     #            Text to search for in case locator, description, and metadata values."""),
-    #                     # InputParam(name="tags_included", description="Comma-delimited list of tags to include."),
-    #                 ]),
-    #                 output=OUTPUT_STATUS_MESSAGE_SUMMARY + OUTPUT_CASE_MODEL
-    #                 ),
+    # The planned get_cases_filtered action is incomplete. Its filter_text field was intended
+    # to search case locators, descriptions and metadata. The tags_included field takes comma-separated tags.
     generate_action(
         action_name="create action comment",
         identifier="create_action_instance_data",
@@ -363,5 +352,4 @@ def main():
 
 
 if __name__ == "__main__":
-    # names = [x.name for x in INPUT_CASE_PARAMS]
     main()

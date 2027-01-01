@@ -1,4 +1,4 @@
-# File: cydarm_api.py
+# This source file is cydarm_api.py.
 #
 # Copyright (c) Splunk, 2023-2026
 #

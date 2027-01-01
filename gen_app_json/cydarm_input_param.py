@@ -1,4 +1,4 @@
-# File: cydarm_input_param.py
+# This source file is cydarm_input_param.py.
 #
 # Copyright (c) 2023-2026 Splunk Inc.
 #

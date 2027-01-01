@@ -1,4 +1,4 @@
-# File: test_cydarm_api_with_mocks.py
+# This source file is test_cydarm_api_with_mocks.py.
 #
 # Copyright (c) 2023-2026 Splunk Inc.
 #

@@ -1,4 +1,4 @@
-# File: update_case.py
+# This source file is update_case.py.
 #
 # Copyright (c) 2023-2026 Splunk Inc.
 #

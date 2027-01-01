@@ -1,4 +1,4 @@
-# File: cydarm_connector.py
+# This source file is cydarm_connector.py.
 #
 # Copyright (c) Splunk, 2023-2026
 #

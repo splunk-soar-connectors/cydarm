@@ -1,4 +1,4 @@
-# File: test_cydarm_api.py
+# This source file is test_cydarm_api.py.
 #
 # Copyright (c) 2023-2026 Splunk Inc.
 #
@@ -79,7 +79,6 @@ def test_add_member_to_case(cydarm_api_instance):
 
 
 def test_get_cases_filtered_1(cydarm_api_instance):
-    # cases = cydarm_api_instance.get_cases_filtered(filter_text="Test", tags_included=["testing"])
     cases = cydarm_api_instance.get_cases_filtered(filter_text="CVE")
     assert len(cases) >= 10
     case_descriptions = set([case["description"] for case in cases])

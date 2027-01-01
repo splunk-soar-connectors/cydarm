@@ -1,4 +1,4 @@
-# File: create_case.py
+# This source file is create_case.py.
 #
 # Copyright (c) 2023-2026 Splunk Inc.
 #
