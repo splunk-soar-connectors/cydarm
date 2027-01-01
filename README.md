@@ -1,7 +1,7 @@
 # Cydarm
 
 Publisher: Splunk Community <br>
-Connector Version: 1.0.3 <br>
+Connector Version: 1.1.0 <br>
 Product Vendor: Cydarm <br>
 Product Name: Cydarm <br>
 Minimum Product Version: 7.0.0
