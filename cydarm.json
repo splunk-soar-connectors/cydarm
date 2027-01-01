@@ -7,7 +7,7 @@
     "logo": "logo_cydarm.svg",
     "logo_dark": "logo_cydarm_dark.svg",
     "product_name": "Cydarm",
-    "python_version": "3",
+    "python_version": "3.9, 3.13",
     "product_version_regex": ".*",
     "publisher": "Splunk Community",
     "contributors": [
@@ -21,7 +21,7 @@
     "utctime_updated": "2026-08-04T00:09:49.817124Z",
     "package_name": "phantom_cydarm",
     "main_module": "cydarm_connector.py",
-    "min_phantom_version": "6.0.0.114895",
+    "min_phantom_version": "7.0.0",
     "app_wizard_version": "1.0.0",
     "configuration": {
         "cydarm_api_base_url": {

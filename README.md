@@ -4,7 +4,7 @@ Publisher: Splunk Community <br>
 Connector Version: 1.0.3 <br>
 Product Vendor: Cydarm <br>
 Product Name: Cydarm <br>
-Minimum Product Version: 6.0.0.114895
+Minimum Product Version: 7.0.0
 
 Integration with Cydarm API
 
@@ -770,7 +770,7 @@ ______________________________________________________________________
 
 Auto-generated Splunk SOAR Connector documentation.
 
-Copyright 2026 Splunk Inc.
+Copyright 2027 Splunk Inc.
 
 Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
